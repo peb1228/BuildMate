@@ -1,0 +1,90 @@
+{"schema":"gpu_bench.v1","family":"Radeon RX VEGA","brand":"amd","chipset":"VEGA64","perf_fhd_pct":29.5,"perf_qhd_pct":27.5,"perf_4k_pct":25.0}
+{"schema":"gpu_bench.v1","family":"Radeon RX VEGA","brand":"amd","chipset":"VEGA56","perf_fhd_pct":26.0,"perf_qhd_pct":23.5,"perf_4k_pct":21.0}
+
+{"schema":"gpu_bench.v1","family":"Intel Arc B","brand":"intel","chipset":"Arc B580","perf_fhd_pct":44.5,"perf_qhd_pct":43.1,"perf_4k_pct":43.5}
+{"schema":"gpu_bench.v1","family":"Intel Arc B","brand":"intel","chipset":"Arc B570","perf_fhd_pct":39.3,"perf_qhd_pct":37.3,"perf_4k_pct":34.1}
+
+{"schema":"gpu_bench.v1","family":"Intel Arc A","brand":"intel","chipset":"Arc A770","perf_fhd_pct":37.7,"perf_qhd_pct":37.3,"perf_4k_pct":38.2}
+{"schema":"gpu_bench.v1","family":"Intel Arc A","brand":"intel","chipset":"Arc A750","perf_fhd_pct":34.2,"perf_qhd_pct":34.9,"perf_4k_pct":33.5}
+{"schema":"gpu_bench.v1","family":"Intel Arc A","brand":"intel","chipset":"Arc A580","perf_fhd_pct":33.2,"perf_qhd_pct":32.4,"perf_4k_pct":31.1}
+{"schema":"gpu_bench.v1","family":"Intel Arc A","brand":"intel","chipset":"Arc A380","perf_fhd_pct":16.4,"perf_qhd_pct":15.3,"perf_4k_pct":14.2}
+{"schema":"gpu_bench.v1","family":"Intel Arc A","brand":"intel","chipset":"Arc A310","perf_fhd_pct":11.0,"perf_qhd_pct":10.0,"perf_4k_pct":9.0}
+
+{"schema":"gpu_bench.v1","family":"GeForce GTX 16","brand":"nvidia","chipset":"GTX 1660 Ti","perf_fhd_pct":26.8,"perf_qhd_pct":24.5,"perf_4k_pct":22.1}
+{"schema":"gpu_bench.v1","family":"GeForce GTX 16","brand":"nvidia","chipset":"GTX 1660 SUPER","perf_fhd_pct":25.3,"perf_qhd_pct":23.1,"perf_4k_pct":21.6}
+{"schema":"gpu_bench.v1","family":"GeForce GTX 16","brand":"nvidia","chipset":"GTX 1660","perf_fhd_pct":23.6,"perf_qhd_pct":21.6,"perf_4k_pct":19.2}
+{"schema":"gpu_bench.v1","family":"GeForce GTX 16","brand":"nvidia","chipset":"GTX 1650 SUPER","perf_fhd_pct":21.2,"perf_qhd_pct":18.9,"perf_4k_pct":16.7}
+{"schema":"gpu_bench.v1","family":"GeForce GTX 16","brand":"nvidia","chipset":"GTX 1650","perf_fhd_pct":15.2,"perf_qhd_pct":13.7,"perf_4k_pct":11.3}
+
+{"schema":"gpu_bench.v1","family":"Radeon RX 5000","brand":"amd","chipset":"RX 5700 XT","perf_fhd_pct":37.0,"perf_qhd_pct":33.5,"perf_4k_pct":32.0}
+{"schema":"gpu_bench.v1","family":"Radeon RX 5000","brand":"amd","chipset":"RX 5700","perf_fhd_pct":35.0,"perf_qhd_pct":31.5,"perf_4k_pct":30.0}
+{"schema":"gpu_bench.v1","family":"Radeon RX 5000","brand":"amd","chipset":"RX 5600 XT","perf_fhd_pct":32.5,"perf_qhd_pct":29.5,"perf_4k_pct":27.5}
+{"schema":"gpu_bench.v1","family":"Radeon RX 5000","brand":"amd","chipset":"RX 5500 XT","perf_fhd_pct":20.6,"perf_qhd_pct":18.7,"perf_4k_pct":16.6}
+
+{"schema":"gpu_bench.v1","family":"GeForce GTX 10","brand":"nvidia","chipset":"GTX 1080 Ti","perf_fhd_pct":38.5,"perf_qhd_pct":36.2,"perf_4k_pct":35.9}
+{"schema":"gpu_bench.v1","family":"GeForce GTX 10","brand":"nvidia","chipset":"GTX 1080","perf_fhd_pct":30.0,"perf_qhd_pct":27.9,"perf_4k_pct":25.6}
+{"schema":"gpu_bench.v1","family":"GeForce GTX 10","brand":"nvidia","chipset":"GTX 1070 Ti","perf_fhd_pct":28.7,"perf_qhd_pct":26.0,"perf_4k_pct":23.7}
+{"schema":"gpu_bench.v1","family":"GeForce GTX 10","brand":"nvidia","chipset":"GTX 1070","perf_fhd_pct":25.3,"perf_qhd_pct":22.8,"perf_4k_pct":20.7}
+{"schema":"gpu_bench.v1","family":"GeForce GTX 10","brand":"nvidia","chipset":"GTX 1060","perf_fhd_pct":17.4,"perf_qhd_pct":15.1,"perf_4k_pct":13.2}
+{"schema":"gpu_bench.v1","family":"GeForce GTX 10","brand":"nvidia","chipset":"GTX 1050 Ti","perf_fhd_pct":10.8,"perf_qhd_pct":9.2,"perf_4k_pct":7.0}
+{"schema":"gpu_bench.v1","family":"GeForce GTX 10","brand":"nvidia","chipset":"GTX 1050","perf_fhd_pct":9.5,"perf_qhd_pct":8.2,"perf_4k_pct":6.0}
+
+{"schema":"gpu_bench.v1","family":"Radeon RX 6000","brand":"amd","chipset":"RX 6950 XT","perf_fhd_pct":74.3,"perf_qhd_pct":79.3,"perf_4k_pct":74.3}
+{"schema":"gpu_bench.v1","family":"Radeon RX 6000","brand":"amd","chipset":"RX 6900 XT","perf_fhd_pct":73.3,"perf_qhd_pct":77.3,"perf_4k_pct":68.7}
+{"schema":"gpu_bench.v1","family":"Radeon RX 6000","brand":"amd","chipset":"RX 6800 XT","perf_fhd_pct":68.9,"perf_qhd_pct":66.5,"perf_4k_pct":63.9}
+{"schema":"gpu_bench.v1","family":"Radeon RX 6000","brand":"amd","chipset":"RX 6800","perf_fhd_pct":62.9,"perf_qhd_pct":57.6,"perf_4k_pct":54.3}
+{"schema":"gpu_bench.v1","family":"Radeon RX 6000","brand":"amd","chipset":"RX 6750 XT","perf_fhd_pct":54.9,"perf_qhd_pct":52.3,"perf_4k_pct":43.9}
+{"schema":"gpu_bench.v1","family":"Radeon RX 6000","brand":"amd","chipset":"RX 6700 XT","perf_fhd_pct":52.7,"perf_qhd_pct":49.7,"perf_4k_pct":41.8}
+{"schema":"gpu_bench.v1","family":"Radeon RX 6000","brand":"amd","chipset":"RX 6700","perf_fhd_pct":44.2,"perf_qhd_pct":37.2,"perf_4k_pct":32.0}
+{"schema":"gpu_bench.v1","family":"Radeon RX 6000","brand":"amd","chipset":"RX 6650 XT","perf_fhd_pct":42.5,"perf_qhd_pct":35.5,"perf_4k_pct":29.2}
+{"schema":"gpu_bench.v1","family":"Radeon RX 6000","brand":"amd","chipset":"RX 6600 XT","perf_fhd_pct":40.1,"perf_qhd_pct":33.5,"perf_4k_pct":27.5}
+{"schema":"gpu_bench.v1","family":"Radeon RX 6000","brand":"amd","chipset":"RX 6600","perf_fhd_pct":34.1,"perf_qhd_pct":30.5,"perf_4k_pct":26.5}
+{"schema":"gpu_bench.v1","family":"Radeon RX 6000","brand":"amd","chipset":"RX 6500 XT","perf_fhd_pct":20.6,"perf_qhd_pct":17.4,"perf_4k_pct":14.2}
+
+{"schema":"gpu_bench.v1","family":"GeForce RTX 20","brand":"nvidia","chipset":"RTX 2080 Ti","perf_fhd_pct":53.6,"perf_qhd_pct":52.7,"perf_4k_pct":50.1}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 20","brand":"nvidia","chipset":"RTX 2080 SUPER","perf_fhd_pct":43.1,"perf_qhd_pct":37.8,"perf_4k_pct":36.6}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 20","brand":"nvidia","chipset":"RTX 2080","perf_fhd_pct":41.3,"perf_qhd_pct":35.8,"perf_4k_pct":34.4}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 20","brand":"nvidia","chipset":"RTX 2070 SUPER","perf_fhd_pct":38.7,"perf_qhd_pct":33.3,"perf_4k_pct":32.2}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 20","brand":"nvidia","chipset":"RTX 2070","perf_fhd_pct":36.8,"perf_qhd_pct":34.3,"perf_4k_pct":33.5}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 20","brand":"nvidia","chipset":"RTX 2060 SUPER","perf_fhd_pct":35.4,"perf_qhd_pct":32.6,"perf_4k_pct":30.6}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 20","brand":"nvidia","chipset":"RTX 2060","perf_fhd_pct":31.6,"perf_qhd_pct":28.7,"perf_4k_pct":26.7}
+
+{"schema":"gpu_bench.v1","family":"GeForce RTX 30","brand":"nvidia","chipset":"RTX 3090 Ti","perf_fhd_pct":86.2,"perf_qhd_pct":86.0,"perf_4k_pct":88.4}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 30","brand":"nvidia","chipset":"RTX 3090","perf_fhd_pct":80.1,"perf_qhd_pct":77.0,"perf_4k_pct":79.8}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 30","brand":"nvidia","chipset":"RTX 3080 Ti","perf_fhd_pct":79.4,"perf_qhd_pct":76.7,"perf_4k_pct":78.8}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 30","brand":"nvidia","chipset":"RTX 3080","perf_fhd_pct":68.9,"perf_qhd_pct":69.3,"perf_4k_pct":69.5}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 30","brand":"nvidia","chipset":"RTX 3070 Ti","perf_fhd_pct":58.9,"perf_qhd_pct":57.1,"perf_4k_pct":54.0}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 30","brand":"nvidia","chipset":"RTX 3070","perf_fhd_pct":55.2,"perf_qhd_pct":53.6,"perf_4k_pct":49.6}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 30","brand":"nvidia","chipset":"RTX 3060 Ti","perf_fhd_pct":50.1,"perf_qhd_pct":46.1,"perf_4k_pct":42.5}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 30","brand":"nvidia","chipset":"RTX 3060","perf_fhd_pct":37.5,"perf_qhd_pct":35.2,"perf_4k_pct":33.3}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 30","brand":"nvidia","chipset":"RTX 3050","perf_fhd_pct":27.3,"perf_qhd_pct":25.4,"perf_4k_pct":23.5}
+
+{"schema":"gpu_bench.v1","family":"GeForce RTX 40","brand":"nvidia","chipset":"RTX 4090","perf_fhd_pct":125.6,"perf_qhd_pct":129.5,"perf_4k_pct":133.0}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 40","brand":"nvidia","chipset":"RTX 4080 SUPER","perf_fhd_pct":105.4,"perf_qhd_pct":104.9,"perf_4k_pct":103.3}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 40","brand":"nvidia","chipset":"RTX 4080","perf_fhd_pct":104.1,"perf_qhd_pct":103.7,"perf_4k_pct":101.6}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 40","brand":"nvidia","chipset":"RTX 4070 Ti SUPER","perf_fhd_pct":92.3,"perf_qhd_pct":89.7,"perf_4k_pct":87.3}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 40","brand":"nvidia","chipset":"RTX 4070 Ti","perf_fhd_pct":86.5,"perf_qhd_pct":82.9,"perf_4k_pct":79.4}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 40","brand":"nvidia","chipset":"RTX 4070 SUPER","perf_fhd_pct":81.0,"perf_qhd_pct":76.4,"perf_4k_pct":73.5}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 40","brand":"nvidia","chipset":"RTX 4070","perf_fhd_pct":68.9,"perf_qhd_pct":65.1,"perf_4k_pct":62.5}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 40","brand":"nvidia","chipset":"RTX 4060 Ti","perf_fhd_pct":55.6,"perf_qhd_pct":50.6,"perf_4k_pct":43.4}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 40","brand":"nvidia","chipset":"RTX 4060","perf_fhd_pct":43.4,"perf_qhd_pct":39.4,"perf_4k_pct":34.7}
+
+{"schema":"gpu_bench.v1","family":"Radeon RX 7000","brand":"amd","chipset":"RX 7900 XTX","perf_fhd_pct":101.1,"perf_qhd_pct":101.2,"perf_4k_pct":101.6}
+{"schema":"gpu_bench.v1","family":"Radeon RX 7000","brand":"amd","chipset":"RX 7900 XT","perf_fhd_pct":90.5,"perf_qhd_pct":88.1,"perf_4k_pct":86.3}
+{"schema":"gpu_bench.v1","family":"Radeon RX 7000","brand":"amd","chipset":"RX 7900 GRE","perf_fhd_pct":73.0,"perf_qhd_pct":74.5,"perf_4k_pct":73.3}
+{"schema":"gpu_bench.v1","family":"Radeon RX 7000","brand":"amd","chipset":"RX 7800 XT","perf_fhd_pct":72.6,"perf_qhd_pct":67.5,"perf_4k_pct":65.3}
+{"schema":"gpu_bench.v1","family":"Radeon RX 7000","brand":"amd","chipset":"RX 7700 XT","perf_fhd_pct":61.8,"perf_qhd_pct":57.8,"perf_4k_pct":54.0}
+{"schema":"gpu_bench.v1","family":"Radeon RX 7000","brand":"amd","chipset":"RX 7600 XT","perf_fhd_pct":45.3,"perf_qhd_pct":37.8,"perf_4k_pct":31.9}
+{"schema":"gpu_bench.v1","family":"Radeon RX 7000","brand":"amd","chipset":"RX 7600","perf_fhd_pct":43.2,"perf_qhd_pct":36.1,"perf_4k_pct":29.9}
+
+{"schema":"gpu_bench.v1","family":"GeForce RTX 50","brand":"nvidia","chipset":"RTX 5090","perf_fhd_pct":139.9,"perf_qhd_pct":155.2,"perf_4k_pct":175.2}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 50","brand":"nvidia","chipset":"RTX 5080","perf_fhd_pct":109.5,"perf_qhd_pct":112.0,"perf_4k_pct":115.7}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 50","brand":"nvidia","chipset":"RTX 5070 Ti","perf_fhd_pct":100.0,"perf_qhd_pct":100.0,"perf_4k_pct":100.0}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 50","brand":"nvidia","chipset":"RTX 5070","perf_fhd_pct":84.8,"perf_qhd_pct":81.4,"perf_4k_pct":79.5}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 50","brand":"nvidia","chipset":"RTX 5060 Ti","perf_fhd_pct":62.7,"perf_qhd_pct":56.9,"perf_4k_pct":49.2}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 50","brand":"nvidia","chipset":"RTX 5060","perf_fhd_pct":54.8,"perf_qhd_pct":49.3,"perf_4k_pct":42.3}
+{"schema":"gpu_bench.v1","family":"GeForce RTX 50","brand":"nvidia","chipset":"RTX 5050","perf_fhd_pct":44.0,"perf_qhd_pct":39.0,"perf_4k_pct":34.0}
+
+{"schema":"gpu_bench.v1","family":"Radeon RX 9000","brand":"amd","chipset":"RX 9070 XT","perf_fhd_pct":95.5,"perf_qhd_pct":94.3,"perf_4k_pct":93.7}
+{"schema":"gpu_bench.v1","family":"Radeon RX 9000","brand":"amd","chipset":"RX 9070","perf_fhd_pct":88.4,"perf_qhd_pct":85.9,"perf_4k_pct":84.4}
+{"schema":"gpu_bench.v1","family":"Radeon RX 9000","brand":"amd","chipset":"RX 9060 XT","perf_fhd_pct":55.0,"perf_qhd_pct":52.5,"perf_4k_pct":46.2}

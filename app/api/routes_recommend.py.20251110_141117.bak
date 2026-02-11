@@ -1,0 +1,10 @@
+# app/api/routes_recommend.py
+from fastapi import APIRouter
+from app.schemas.recommend import RecommendRequest, RecommendResponse
+from app.services.recommend_service import recommend
+
+router = APIRouter()
+
+@router.post("/recommend", response_model=RecommendResponse)
+def recommend_route(req: RecommendRequest):
+    return RecommendResponse(results=recommend(req))

@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv/
+venv/
+.env.* 
+*.sqlite
+# FastAPI/UVicorn
+*.log
+# IDE
+.vscode/
+.idea/
+# Data
+data/*.csv
+data/*.xlsx
+data/*.parquet
+# Keep sample schema but ignore heavy files
+!data/components.json
+.DS_Store

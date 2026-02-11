@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Mate - 시연 발표</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #ffffff;
+            color: #1f2937;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            padding: 60px 100px;
+            position: relative;
+            background: linear-gradient(135deg, #fafafa 0%, #f0f0ff 100%);
+        }
+
+        .slide.active { display: flex; flex-direction: column; }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            bottom: 30px;
+            right: 40px;
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+        }
+
+        .nav button {
+            background: #4F46E5;
+            border: none;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Pretendard', sans-serif;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        .nav button:hover {
+            background: #4338CA;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 38px;
+            left: 40px;
+            color: #9ca3af;
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 100;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4F46E5, #818CF8);
+            transition: width 0.3s ease;
+            z-index: 100;
+        }
+
+        /* Typography */
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.2;
+            color: #111827;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+            color: #111827;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #374151;
+        }
+
+        .accent { color: #4F46E5; }
+        .muted { color: #6b7280; }
+        .highlight { color: #2563eb; }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: #6b7280;
+            margin-bottom: 48px;
+            line-height: 1.7;
+            font-weight: 400;
+        }
+
+        /* Layout */
+        .center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            flex: 1;
+        }
+
+        .flex-row {
+            display: flex;
+            gap: 32px;
+            flex: 1;
+            align-items: stretch;
+        }
+
+        .flex-col {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .col { flex: 1; }
+
+        /* Cards */
+        .card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 28px 32px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        .card:hover {
+            border-color: #4F46E5;
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #4F46E5;
+            margin-bottom: 16px;
+        }
+
+        .card-body {
+            font-size: 0.95rem;
+            color: #4b5563;
+            line-height: 1.8;
+        }
+
+        /* Badge */
+        .badge {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-indigo { background: #EEF2FF; color: #4F46E5; border: 1px solid #C7D2FE; }
+        .badge-blue { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+        .badge-green { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+        .badge-amber { background: #fffbeb; color: #d97706; border: 1px solid #fde68a; }
+        .badge-red { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background: #4F46E5;
+            color: #fff;
+            text-align: left;
+            padding: 14px 18px;
+            font-weight: 600;
+        }
+
+        th:first-child { border-radius: 12px 0 0 0; }
+        th:last-child { border-radius: 0 12px 0 0; }
+
+        td {
+            padding: 12px 18px;
+            border-bottom: 1px solid #f3f4f6;
+            color: #374151;
+        }
+
+        tr:hover td { background: #EEF2FF; }
+
+        /* Code block */
+        .code-block {
+            background: #1e293b;
+            border-radius: 16px;
+            padding: 24px 28px;
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 0.85rem;
+            line-height: 1.7;
+            color: #94a3b8;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        /* Architecture */
+        .arch-box {
+            background: #ffffff;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .arch-box.pipeline {
+            border-color: #4F46E5;
+            background: linear-gradient(135deg, #EEF2FF 0%, #ffffff 100%);
+        }
+
+        .arch-box.external {
+            border-color: #818CF8;
+            background: linear-gradient(135deg, #F5F3FF 0%, #ffffff 100%);
+        }
+
+        .arch-label {
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+        }
+
+        .arch-items {
+            font-size: 0.85rem;
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        .arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-size: 1.5rem;
+            padding: 10px;
+            font-weight: 600;
+        }
+
+        /* Feature */
+        .feature-icon {
+            font-size: 2.2rem;
+            margin-bottom: 16px;
+        }
+
+        /* List */
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul li {
+            padding: 8px 0;
+            color: #4b5563;
+            font-size: 0.95rem;
+        }
+
+        ul li::before {
+            content: "\25B8";
+            color: #4F46E5;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        /* Tags */
+        .tag {
+            display: inline-block;
+            padding: 8px 18px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 5px;
+        }
+
+        .tag-be { background: #dcfce7; color: #15803d; }
+        .tag-ai { background: #EEF2FF; color: #4F46E5; }
+        .tag-data { background: #fef3c7; color: #92400e; }
+        .tag-algo { background: #ffe4e6; color: #be123c; }
+
+        /* Title Slide */
+        .title-slide {
+            background: linear-gradient(135deg, #ffffff 0%, #EEF2FF 50%, #E0E7FF 100%);
+        }
+
+        .title-slide .logo {
+            font-size: 5.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #4F46E5, #3730A3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 24px;
+        }
+
+        /* Stats */
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #4F46E5;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: #6b7280;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 32px 20px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        /* Section Tag */
+        .section-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            background: #4F46E5;
+            color: #fff;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        /* Thank You Slide */
+        .thankyou-slide {
+            background: linear-gradient(135deg, #4F46E5 0%, #3730A3 50%, #312E81 100%);
+        }
+
+        .thankyou-slide h1,
+        .thankyou-slide .subtitle {
+            color: #fff;
+        }
+
+        .thankyou-slide .logo {
+            color: #fff;
+            -webkit-text-fill-color: #fff;
+        }
+
+        .qa-box {
+            margin-top: 48px;
+            padding: 28px 56px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .qa-box p {
+            color: #fff;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Inner arch box */
+        .arch-inner {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- SLIDE 1: Title -->
+    <div class="slide active title-slide">
+        <div class="center">
+            <div class="logo">Build Mate</div>
+            <h1>AI 기반 PC 부품 추천 시스템</h1>
+            <p class="subtitle">
+                자연어로 말하면, AI가 최적의 PC를 조립합니다<br>
+                LLM + Beam Search + 호환성 규칙 엔진
+            </p>
+            <div style="margin-top: 28px;">
+                <span class="tag tag-ai">GPT-4o-mini</span>
+                <span class="tag tag-algo">Beam Search</span>
+                <span class="tag tag-algo">Rule Engine</span>
+                <span class="tag tag-be">FastAPI 0.121.1</span>
+                <span class="tag tag-data">23,253 Parts</span>
+                <span class="tag tag-data">MySQL</span>
+            </div>
+            <p style="margin-top: 32px; color: #9ca3af; font-size: 1rem; font-weight: 500;">2025.09 ~ 2025.11</p>
+            <p style="margin-top: 8px; color: #9ca3af; font-size: 0.85rem;">김승민(총괄기획) &middot; 박은비(프론트) &middot; 이준일(프론트) &middot; 김다흰(백엔드) &middot; 이정원(백엔드) &middot; 최선임(기획/DB)</p>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: Project Overview -->
+    <div class="slide">
+        <span class="section-tag">PROJECT OVERVIEW</span>
+        <h2>프로젝트 <span class="accent">개요</span></h2>
+        <div class="flex-row">
+            <div class="col flex-col">
+                <div class="card">
+                    <div class="card-title">문제 인식</div>
+                    <div class="card-body">
+                        PC 부품 선택 시 <strong>호환성, 가격 대비 성능, 용도 적합성</strong> 등을 종합적으로 판단하기 어려움.<br><br>
+                        기존 견적 사이트는 단순 필터링 방식으로 <strong>사용자 의도를 정확히 반영하지 못하며</strong>,
+                        호환성 검증이 불완전.
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">핵심 목표</div>
+                    <div class="card-body">
+                        <ul>
+                            <li><strong>한국어 자연어</strong>로 PC 추천 요청</li>
+                            <li><strong>LLM + Beam Search + Rule Engine</strong> 결합</li>
+                            <li><strong>6가지 호환성 규칙</strong>으로 100% 호환 보장</li>
+                            <li>GPU 벤치마크 기반 <strong>다중 요소 스코어링</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col flex-col">
+                <div class="card" style="flex:1;">
+                    <div class="card-title">주요 기능</div>
+                    <div class="card-body">
+                        <table>
+                            <tr><td><span class="badge badge-indigo">AI</span></td><td>자연어 슬롯 추출 (GPT-4o-mini)</td></tr>
+                            <tr><td><span class="badge badge-indigo">AI</span></td><td>추천 설명 자연어 생성</td></tr>
+                            <tr><td><span class="badge badge-green">Algo</span></td><td>Beam Search 최적 조합 탐색</td></tr>
+                            <tr><td><span class="badge badge-amber">Rule</span></td><td>6가지 하드웨어 호환성 검증</td></tr>
+                            <tr><td><span class="badge badge-green">Algo</span></td><td>GPU 벤치마크 스코어링</td></tr>
+                            <tr><td><span class="badge badge-blue">API</span></td><td>대화형 추천 (채팅 히스토리)</td></tr>
+                            <tr><td><span class="badge badge-blue">API</span></td><td>단일 부품 추천</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: Tech Stack -->
+    <div class="slide">
+        <span class="section-tag">TECHNOLOGY</span>
+        <h2>기술 <span class="accent">스택</span></h2>
+        <div class="flex-row" style="gap: 28px;">
+            <div class="col">
+                <div class="card" style="margin-bottom: 20px;">
+                    <div class="card-title" style="color: #15803d;">Backend</div>
+                    <div class="card-body">
+                        <span class="tag tag-be">FastAPI 0.121.1</span>
+                        <span class="tag tag-be">Uvicorn</span>
+                        <span class="tag tag-be">SQLAlchemy</span>
+                        <span class="tag tag-be">PyMySQL</span>
+                        <span class="tag tag-be">Pydantic</span>
+                        <span class="tag tag-be">Python 3</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color: #4F46E5;">AI / LLM</div>
+                    <div class="card-body">
+                        <span class="tag tag-ai">OpenAI GPT-4o-mini</span>
+                        <span class="tag tag-ai">Slot Extraction</span>
+                        <span class="tag tag-ai">Explanation Gen</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card" style="margin-bottom: 20px;">
+                    <div class="card-title" style="color: #be123c;">Algorithm Engine</div>
+                    <div class="card-body">
+                        <span class="tag tag-algo">Beam Search</span>
+                        <span class="tag tag-algo">Rule Engine</span>
+                        <span class="tag tag-algo">Multi-factor Scorer</span>
+                        <span class="tag tag-algo">Budget Band</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title" style="color: #92400e;">Data / Storage</div>
+                    <div class="card-body">
+                        <span class="tag tag-data">MySQL (bm_db)</span>
+                        <span class="tag tag-data">JSONL (23,253)</span>
+                        <span class="tag tag-data">GPU Benchmark</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: Architecture Pipeline -->
+    <div class="slide">
+        <span class="section-tag">ARCHITECTURE</span>
+        <h2>추천 <span class="accent">파이프라인</span></h2>
+        <div class="flex-row" style="gap: 24px; flex: 1; align-items: center;">
+            <div class="col" style="flex: 1;">
+                <div style="text-align: center; margin-bottom: 8px;">
+                    <div class="arch-box" style="display: inline-block; padding: 14px 40px;">
+                        <div class="arch-label" style="color: #374151;">User Text (Korean NLP)</div>
+                        <div class="arch-items">"게이밍용 PC 150만원 예산으로 추천해줘"</div>
+                    </div>
+                </div>
+                <div class="arrow">&darr;</div>
+                <div class="arch-box pipeline" style="margin-bottom: 8px;">
+                    <div class="arch-label" style="color: #4F46E5; font-size: 1.1rem;">Recommend Pipeline</div>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px;">
+                        <div class="arch-inner">
+                            <div class="arch-label" style="color: #4F46E5; font-size: 0.85rem;">LLM Slot Extraction</div>
+                            <div class="arch-items">GPT-4o-mini</div>
+                        </div>
+                        <div class="arch-inner">
+                            <div class="arch-label" style="color: #059669; font-size: 0.85rem;">Pre-filtering</div>
+                            <div class="arch-items">Budget/Brand/Stock</div>
+                        </div>
+                        <div class="arch-inner">
+                            <div class="arch-label" style="color: #d97706; font-size: 0.85rem;">Budget Band</div>
+                            <div class="arch-items">9 Categories</div>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px;">
+                        <div class="arch-inner">
+                            <div class="arch-label" style="color: #be123c; font-size: 0.85rem;">Beam Search</div>
+                            <div class="arch-items">width=50, top-k=6</div>
+                        </div>
+                        <div class="arch-inner">
+                            <div class="arch-label" style="color: #d97706; font-size: 0.85rem;">6 Compat Rules</div>
+                            <div class="arch-items">Socket/DDR/PCIe/...</div>
+                        </div>
+                        <div class="arch-inner">
+                            <div class="arch-label" style="color: #059669; font-size: 0.85rem;">Scoring</div>
+                            <div class="arch-items">Profile + GPU Bench</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="arrow">&darr;</div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div class="arch-box external">
+                        <div class="arch-label" style="color: #4F46E5;">LLM Explanation</div>
+                        <div class="arch-items">GPT-4o-mini &rarr; 추천 이유 설명</div>
+                    </div>
+                    <div class="arch-box external">
+                        <div class="arch-label" style="color: #4F46E5;">Response</div>
+                        <div class="arch-items">빌드 카드 + 부품 + 가격 + 호환성</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: Core Algorithm -->
+    <div class="slide">
+        <span class="section-tag">CORE ALGORITHM</span>
+        <h2>핵심 <span class="accent">알고리즘</span></h2>
+        <div class="flex-row" style="gap: 24px;">
+            <div class="col">
+                <div class="card" style="height: 100%;">
+                    <div class="card-title">Beam Search</div>
+                    <div class="card-body">
+                        <div class="code-block" style="font-size: 0.85rem;">초기 빔 = [{빈 빌드}]
+
+For each 카테고리:
+  [CPU, GPU, MB, RAM,
+   SSD, PSU, Case,
+   Cooler, HDD]
+
+  빔 확장:
+    후보 부품 추가
+    호환성 규칙 검증
+    예산 초과 제거
+
+  상위 50개 유지 (width=50)
+
+최종 6개 추출 (top-k=6)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card" style="height: 100%;">
+                    <div class="card-title">6가지 호환성 규칙</div>
+                    <div class="card-body">
+                        <table>
+                            <tr><td><span class="badge badge-indigo">1</span></td><td>CPU-MB Socket 매칭</td></tr>
+                            <tr><td><span class="badge badge-indigo">2</span></td><td>RAM-MB DDR 규격 매칭</td></tr>
+                            <tr><td><span class="badge badge-indigo">3</span></td><td>GPU-MB PCIe 호환</td></tr>
+                            <tr><td><span class="badge badge-amber">4</span></td><td>GPU 길이 &le; 케이스 최대</td></tr>
+                            <tr><td><span class="badge badge-amber">5</span></td><td>쿨러 높이 &le; 케이스 최대</td></tr>
+                            <tr><td><span class="badge badge-red">6</span></td><td>PSU 출력 &ge; 시스템 TDP</td></tr>
+                        </table>
+                        <div style="margin-top: 20px; padding: 16px; background: #EEF2FF; border-radius: 12px; text-align: center;">
+                            <strong style="color: #4F46E5;">100% 호환성 보장</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card" style="height: 100%;">
+                    <div class="card-title">Multi-factor Scoring</div>
+                    <div class="card-body">
+                        <ul>
+                            <li>프로파일 가중치 적용</li>
+                            <li>GPU 벤치마크 점수</li>
+                            <li>FHD / QHD / 4K 해상도</li>
+                            <li>가격 대비 성능 (가성비)</li>
+                            <li>브랜드 신뢰도</li>
+                        </ul>
+                        <div style="margin-top: 20px; padding: 16px; background: #F0FDF4; border-radius: 12px; text-align: center;">
+                            <strong style="color: #059669;">용도 최적화</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: NLP Slot Extraction -->
+    <div class="slide">
+        <span class="section-tag">NLP</span>
+        <h2>자연어 <span class="accent">슬롯 추출</span></h2>
+        <div class="flex-row" style="gap: 24px;">
+            <div class="col flex-col">
+                <div class="card">
+                    <div class="card-title">GPT-4o-mini 슬롯 추출</div>
+                    <div class="card-body">
+                        <div class="code-block" style="font-size: 0.85rem;">입력: "게이밍용 PC 150만원 예산으로 추천해줘"
+
+추출 결과:
+{
+  "purpose": "gaming_mid",
+  "budget": 1500000,
+  "constraints": [],
+  "priorities": [],
+  "fixed_parts": {}
+}</div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">다양한 한국어 표현 처리</div>
+                    <div class="card-body">
+                        <ul>
+                            <li>"150만원" &rarr; 1,500,000</li>
+                            <li>"200만원대" &rarr; 2,000,000</li>
+                            <li>"게이밍용" &rarr; gaming_mid</li>
+                            <li>"영상 편집" &rarr; creator</li>
+                            <li>"삼성 SSD로" &rarr; fixed_parts</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card" style="height: 100%;">
+                    <div class="card-title">8가지 용도 프로파일</div>
+                    <div class="card-body">
+                        <table>
+                            <thead><tr><th>코드</th><th>설명</th><th>가중치</th></tr></thead>
+                            <tbody>
+                                <tr><td>gaming_entry</td><td>게이밍 입문</td><td>GPU 중시</td></tr>
+                                <tr><td>gaming_mid</td><td>게이밍 중급</td><td>GPU+CPU 밸런스</td></tr>
+                                <tr><td>gaming_high</td><td>게이밍 고급</td><td>GPU 최우선</td></tr>
+                                <tr><td>gaming_ultra</td><td>게이밍 울트라</td><td>최고 성능</td></tr>
+                                <tr><td>office_basic</td><td>사무 기본</td><td>CPU + 안정성</td></tr>
+                                <tr><td>office_heavy</td><td>사무 고급</td><td>CPU + RAM</td></tr>
+                                <tr><td>creator</td><td>크리에이터</td><td>멀티코어+RAM</td></tr>
+                                <tr><td>ai</td><td>AI/딥러닝</td><td>VRAM+CPU+RAM</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: Data -->
+    <div class="slide">
+        <span class="section-tag">DATA</span>
+        <h2>부품 <span class="accent">데이터</span> <span class="muted" style="font-size: 1.4rem;">(23,253개)</span></h2>
+        <div class="flex-row" style="gap: 32px;">
+            <div class="col">
+                <h3>카테고리별 데이터</h3>
+                <table>
+                    <thead><tr><th>카테고리</th><th>수량</th><th>주요 속성</th></tr></thead>
+                    <tbody>
+                        <tr><td>CPU</td><td>1,067</td><td>소켓, 코어, 클럭, TDP</td></tr>
+                        <tr><td>GPU</td><td>1,579</td><td>칩셋, VRAM, 길이, 벤치마크</td></tr>
+                        <tr><td>Motherboard</td><td>1,489</td><td>소켓, DDR, PCIe</td></tr>
+                        <tr><td>RAM</td><td>1,487</td><td>DDR, 용량, 클럭</td></tr>
+                        <tr><td>PSU</td><td>1,542</td><td>출력(W), 80+ 등급</td></tr>
+                        <tr><td>Case</td><td>3,431</td><td>GPU길이, 쿨러높이</td></tr>
+                        <tr><td>Cooler</td><td>10,255</td><td>소켓호환, 높이</td></tr>
+                        <tr><td>SSD</td><td>1,529</td><td>인터페이스, 용량</td></tr>
+                        <tr><td>HDD</td><td>874</td><td>용량, RPM</td></tr>
+                        <tr style="font-weight: bold;"><td>합계</td><td><span class="accent">23,253</span></td><td></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col">
+                <h3>데이터 파이프라인</h3>
+                <div class="code-block" style="font-size: 0.9rem; line-height: 1.9;">
+원본 데이터
+  &darr;
+silver/ (중간 처리)
+  &darr;  정제, 정규화
+gold/  (최종 데이터)
+  &darr;  JSONL 포맷
+repo_file.py (@lru_cache)
+  &darr;  인메모리 로딩
+Recommend Service</div>
+
+                <h3 style="margin-top: 28px;">API 엔드포인트 (6개)</h3>
+                <table>
+                    <tr><td>GET</td><td>/health</td></tr>
+                    <tr><td>POST</td><td>/recommend</td></tr>
+                    <tr><td>POST</td><td>/recommend-multi</td></tr>
+                    <tr><td>POST</td><td>/recommend-chat</td></tr>
+                    <tr><td>POST</td><td>/explain</td></tr>
+                    <tr><td>POST</td><td>/recommend-part</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: API Design -->
+    <div class="slide">
+        <span class="section-tag">API DESIGN</span>
+        <h2>API <span class="accent">설계</span></h2>
+        <div class="flex-row" style="gap: 24px;">
+            <div class="col flex-col" style="gap: 20px;">
+                <div class="card">
+                    <div class="card-title">요청 예시</div>
+                    <div class="card-body">
+                        <div class="code-block" style="font-size: 0.85rem;">POST /recommend
+
+{
+  "text": "게이밍용 PC 150만원
+           예산으로 추천해줘"
+}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col flex-col" style="gap: 20px;">
+                <div class="card">
+                    <div class="card-title">응답 예시 (요약)</div>
+                    <div class="card-body">
+                        <div class="code-block" style="font-size: 0.8rem;">{
+  "slots": {
+    "purpose": "gaming_mid",
+    "budget": 1500000
+  },
+  "builds": [{
+    "parts": {
+      "cpu": {"name":"...", "price":250000},
+      "gpu": {"name":"...", "price":500000},
+      "mb":  {"name":"...", "price":150000},
+      ...
+    },
+    "total_price": 1480000,
+    "compatibility": {"all_passed": true},
+    "score": 87.5
+  }],
+  "explanation": "이 빌드는 중급 게이밍에
+                  최적화된 구성입니다..."
+}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: Project Structure -->
+    <div class="slide">
+        <span class="section-tag">STRUCTURE</span>
+        <h2>프로젝트 <span class="accent">구조</span></h2>
+        <div class="flex-row" style="gap: 32px;">
+            <div class="col">
+                <h3>디렉토리 구조</h3>
+                <div class="code-block" style="font-size: 0.85rem; line-height: 1.7;">
+Build Mate/
++-- app/
+|   +-- main.py
+|   +-- api/
+|   |   +-- routes_health.py
+|   |   +-- routes_recommend.py
+|   +-- core/
+|   |   +-- config.py, settings.py
+|   +-- llm/
+|   |   +-- client.py
+|   |   +-- services/ (slots, explain)
+|   |   +-- prompts/
+|   +-- schemas/
+|   |   +-- common.py, recommend.py
+|   +-- services/
+|       +-- recommend_service.py
+|       +-- filters.py, budget.py
+|       +-- repo_file.py
+|       +-- rules_engine/
+|       +-- scorer/
++-- data/ (gold/, silver/)
++-- tools/</div>
+            </div>
+            <div class="col">
+                <h3>설계 패턴 (6가지)</h3>
+                <table>
+                    <thead><tr><th>패턴</th><th>적용</th></tr></thead>
+                    <tbody>
+                        <tr><td><strong>Repository</strong></td><td>repo_file.py (JSONL 접근)</td></tr>
+                        <tr><td><strong>Strategy</strong></td><td>rules_engine/ (규칙별 전략)</td></tr>
+                        <tr><td><strong>Decorator</strong></td><td>@lru_cache (데이터 캐싱)</td></tr>
+                        <tr><td><strong>Factory</strong></td><td>scorer/ (프로파일별 생성)</td></tr>
+                        <tr><td><strong>Beam Search</strong></td><td>recommend_service.py</td></tr>
+                        <tr><td><strong>Rule Engine</strong></td><td>rules_engine/ (6 rules)</td></tr>
+                    </tbody>
+                </table>
+                <h3 style="margin-top: 28px;">외부 연동</h3>
+                <table>
+                    <tr><td>OpenAI API</td><td>GPT-4o-mini (슬롯 추출 + 설명)</td></tr>
+                    <tr><td>MySQL</td><td>bm_db (192.168.0.6:3306)</td></tr>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: Budget Band System -->
+    <div class="slide">
+        <span class="section-tag">BUDGET SYSTEM</span>
+        <h2>예산 <span class="accent">밴드</span> 시스템</h2>
+        <div class="flex-row" style="gap: 24px;">
+            <div class="col">
+                <div class="card" style="height: 100%;">
+                    <div class="card-title">예산 분배 로직</div>
+                    <div class="card-body">
+                        <div class="code-block" style="font-size: 0.85rem;">총 예산: 1,500,000원
+용도: gaming_mid
+
+카테고리별 예산 밴드:
+  CPU:    20% = 300,000 (250K~350K)
+  GPU:    35% = 525,000 (450K~600K)
+  MB:     10% = 150,000 (120K~180K)
+  RAM:     8% = 120,000 (100K~140K)
+  SSD:     7% = 105,000 ( 85K~125K)
+  PSU:     7% = 105,000 ( 85K~125K)
+  Case:    6% =  90,000 ( 70K~110K)
+  Cooler:  5% =  75,000 ( 60K~ 90K)
+  HDD:     2% =  30,000 ( 20K~ 40K)</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card" style="margin-bottom: 20px;">
+                    <div class="card-title">프로파일별 비율 차이</div>
+                    <div class="card-body">
+                        <table>
+                            <thead><tr><th>용도</th><th>CPU</th><th>GPU</th><th>RAM</th></tr></thead>
+                            <tbody>
+                                <tr><td>gaming_mid</td><td>20%</td><td><strong>35%</strong></td><td>8%</td></tr>
+                                <tr><td>creator</td><td><strong>25%</strong></td><td>25%</td><td><strong>12%</strong></td></tr>
+                                <tr><td>office_basic</td><td><strong>30%</strong></td><td>15%</td><td>10%</td></tr>
+                                <tr><td>ai</td><td>15%</td><td><strong>40%</strong></td><td><strong>12%</strong></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">핵심 포인트</div>
+                    <div class="card-body">
+                        <ul>
+                            <li>용도별 <strong>최적 예산 비율</strong> 자동 계산</li>
+                            <li>각 카테고리에 <strong>상한/하한 밴드</strong> 적용</li>
+                            <li>Beam Search에서 밴드 밖 부품 <strong>자동 제거</strong></li>
+                            <li>전체 합계가 총 예산을 초과하지 않도록 제어</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: Demo Flow -->
+    <div class="slide">
+        <span class="section-tag">DEMO</span>
+        <h2>시연 <span class="accent">흐름</span></h2>
+        <div class="flex-row" style="gap: 24px;">
+            <div class="col">
+                <div class="card" style="height: 100%;">
+                    <div class="card-title">시연 시나리오</div>
+                    <div class="card-body">
+                        <table>
+                            <thead><tr><th>#</th><th>단계</th><th>내용</th></tr></thead>
+                            <tbody>
+                                <tr><td>1</td><td>서비스 소개</td><td>시스템 구조 설명</td></tr>
+                                <tr><td>2</td><td>건강 체크</td><td>/health API 호출</td></tr>
+                                <tr><td>3</td><td>게이밍 추천</td><td>"게이밍 PC 150만원"</td></tr>
+                                <tr><td>4</td><td>슬롯 확인</td><td>purpose, budget 추출</td></tr>
+                                <tr><td>5</td><td>빌드 확인</td><td>부품, 호환성, 가격</td></tr>
+                                <tr><td>6</td><td>LLM 설명</td><td>추천 이유 확인</td></tr>
+                                <tr><td>7</td><td>다른 용도</td><td>"영상 편집 200만원대"</td></tr>
+                                <tr><td>8</td><td>단일 부품</td><td>/recommend-part</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col flex-col" style="gap: 20px;">
+                <div class="card">
+                    <div class="card-title">핵심 시연 포인트</div>
+                    <div class="card-body">
+                        <ul>
+                            <li><strong>한국어 자연어</strong>로 입력하면 AI가 의도 파악</li>
+                            <li>GPT-4o-mini가 <strong>구조화된 슬롯</strong>으로 변환</li>
+                            <li>추천된 모든 부품이 <strong>6가지 호환성 통과</strong></li>
+                            <li>용도에 따라 <strong>부품 구성이 다르게</strong> 최적화</li>
+                            <li>LLM이 <strong>추천 이유를 자연어로</strong> 설명</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-title">비교 시연</div>
+                    <div class="card-body">
+                        <ul>
+                            <li><strong>게이밍</strong>: GPU 비중 높은 빌드</li>
+                            <li><strong>크리에이터</strong>: CPU+RAM 비중 높은 빌드</li>
+                            <li><strong>사무용</strong>: 안정성 중시 경제적 빌드</li>
+                            <li>동일 예산, 다른 용도 &rarr; 다른 부품 구성</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12: Results -->
+    <div class="slide">
+        <span class="section-tag">RESULTS</span>
+        <h2>프로젝트 <span class="accent">성과</span></h2>
+        <div style="margin: 48px 0;">
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-number">23,253</div>
+                    <div class="stat-label">PC 부품 데이터</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">호환성 규칙</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">부품 카테고리</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">용도 프로파일</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">설계 패턴</div>
+                </div>
+            </div>
+        </div>
+        <h3>기술적 도전과 해결</h3>
+        <div class="card" style="margin-top: 16px;">
+            <table>
+                <thead><tr><th>도전</th><th>해결</th></tr></thead>
+                <tbody>
+                    <tr><td>자연어 의도 추출</td><td>GPT-4o-mini 구조화 슬롯 추출</td></tr>
+                    <tr><td>조합 폭발 (23K)</td><td>Beam Search (width=50) + 사전 필터링</td></tr>
+                    <tr><td>하드웨어 호환성</td><td>6가지 Rule Engine 실시간 검증</td></tr>
+                    <tr><td>용도별 최적화</td><td>프로파일 가중치 + GPU 벤치마크</td></tr>
+                    <tr><td>예산 분배</td><td>카테고리별 예산 밴드 자동 분배</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- SLIDE 13: Thank You -->
+    <div class="slide thankyou-slide">
+        <div class="center">
+            <div class="logo" style="font-size: 5rem; font-weight: 900; margin-bottom: 28px;">
+                Build Mate
+            </div>
+            <h1 style="font-size: 3.2rem;">감사합니다</h1>
+            <p class="subtitle" style="margin-top: 20px; opacity: 0.9;">
+                AI 기반 PC 부품 추천 시스템<br>
+                LLM + Beam Search + Rule Engine
+            </p>
+            <div class="qa-box">
+                <p>Q & A</p>
+            </div>
+            <p style="margin-top: 24px; color: rgba(255,255,255,0.7); font-size: 0.85rem;">
+                김승민(총괄기획) &middot; 박은비(프론트) &middot; 이준일(프론트) &middot; 김다흰(백엔드) &middot; 이정원(백엔드) &middot; 최선임(기획/DB)
+            </p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav">
+        <button onclick="prevSlide()">&larr; Prev</button>
+        <button onclick="nextSlide()">Next &rarr;</button>
+    </div>
+    <div class="slide-counter" id="slideCounter"></div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+            document.getElementById('slideCounter').textContent = `${currentSlide + 1} / ${totalSlides}`;
+            document.getElementById('progressBar').style.width = `${((currentSlide + 1) / totalSlides) * 100}%`;
+        }
+
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function prevSlide() { showSlide(currentSlide - 1); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+                e.preventDefault();
+                nextSlide();
+            }
+            if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+                e.preventDefault();
+                prevSlide();
+            }
+            if (e.key === 'Home') { showSlide(0); }
+            if (e.key === 'End') { showSlide(totalSlides - 1); }
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>
